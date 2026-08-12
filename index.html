@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bibliothèque de composants HTML accessibles pour Moodle &#8211; Oumar SALL</title>
+<meta name="description" content="Dix composants HTML accessibles (WCAG 2.1 AA) pour l'éditeur de cours Moodle, compatibles avec le filtrage HTMLPurifier. Portfolio d'Oumar SALL, technopédagogue.">
+<style>
+:root { --bleu:#1D4E89; --bleu2:#2E6DB4; --clair:#E8EFF7; --bord:#C7D8EC; --sombre:#142F5C; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Georgia,'Times New Roman',serif; color:var(--sombre); background:#FAFBFD; line-height:1.55; }
+.mono { font-family:Consolas,'Courier New',monospace; }
+header { background:var(--bleu); color:#FFFFFF; padding:40px 20px 34px; }
+.cadre { max-width:880px; margin:0 auto; }
+header .sur { font-family:Consolas,monospace; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:#E8EFF7; margin:0 0 10px; }
+header h1 { font-size:clamp(26px,4.5vw,40px); margin:0 0 10px; line-height:1.15; }
+header .qui { font-size:16px; color:#FFFFFF; margin:0 0 18px; }
+header .qui a { color:#E8EFF7; }
+.faits { display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:0; list-style:none; }
+.faits li { font-family:Consolas,monospace; font-size:12.5px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.35); border-radius:20px; padding:4px 12px; }
+main { padding:30px 20px 50px; }
+.chapo { font-size:16.5px; border-left:4px solid var(--bleu2); padding-left:16px; margin:0 0 34px; }
+h2 { color:var(--bleu); font-size:22px; margin:40px 0 6px; }
+.composant { background:#FFFFFF; border:1px solid var(--bord); border-radius:10px; padding:20px 22px 14px; margin:0 0 22px; }
+.composant h3 { margin:0 0 4px; font-size:18px; color:var(--bleu); }
+.num { font-family:Consolas,monospace; font-size:13px; color:var(--bleu2); margin-right:10px; }
+.usage { margin:0 0 14px; font-size:14.5px; color:#3A4A66; }
+.apercu { border:1px dashed var(--bord); border-radius:6px; padding:14px; background:#FDFDFE;
+  font-family:'Segoe UI',Arial,sans-serif; }
+details { margin-top:10px; }
+summary { cursor:pointer; font-family:Consolas,monospace; font-size:13px; color:var(--bleu); }
+pre { background:#F2F5FA; border:1px solid var(--bord); border-radius:6px; padding:12px; overflow-x:auto; font-size:12px; line-height:1.45; }
+table.contrastes { width:100%; border-collapse:collapse; background:#FFFFFF; border:1px solid var(--bord); font-size:14px; }
+table.contrastes th { background:var(--bleu); color:#FFFFFF; text-align:left; padding:8px 10px; font-size:13px; }
+table.contrastes td { padding:7px 10px; border-top:1px solid var(--bord); }
+.pastille { display:inline-block; width:13px; height:13px; border-radius:3px; margin-right:6px; vertical-align:-2px; }
+.ratio { font-family:Consolas,monospace; }
+.ok { color:#0A6B3D; font-weight:bold; }
+footer { border-top:1px solid var(--bord); padding:22px 20px 40px; font-size:13.5px; color:#3A4A66; }
+@media (max-width:420px) { .composant { padding:14px; } main { padding:20px 12px 40px; } }
+</style>
+</head>
+<body>
+<header><div class="cadre">
+<p class="sur">Portfolio &#8226; Ingénierie pédagogique numérique</p>
+<h1>Bibliothèque de composants HTML accessibles pour Moodle</h1>
+<p class="qui"><strong>Oumar SALL</strong>, technopédagogue &#8226; <a href="mailto:salloumar2005@yahoo.fr">salloumar2005@yahoo.fr</a> &#8226; <a href="https://www.linkedin.com/in/salloumar">LinkedIn</a></p>
+<ul class="faits">
+<li>10 composants</li><li>WCAG 2.1 AA vérifié par calcul</li><li>Compatible HTMLPurifier</li><li>Responsive 360&#160;px</li><li>Zéro script, zéro CSS externe</li>
+</ul>
+</div></header>
+<main><div class="cadre">
+<p class="chapo">Cette bibliothèque a été conçue pour la médiatisation de référentiels de formation professionnelle sur une plateforme Moodle nationale. Contrainte centrale&#160;: l'éditeur HTML de la plateforme filtre le code (HTMLPurifier) et supprime classes CSS, feuilles de style et scripts. Chaque composant repose donc uniquement sur des tableaux et des styles inline, se colle tel quel dans l'éditeur, et reste lisible sur un écran de 360&#160;pixels comme en connexion limitée. Les contrastes de tous les couples de couleurs sont vérifiés programmatiquement, pas à l'&#339;il.</p>
+
+<h2>Les dix composants</h2>
+
+<section class="composant">
+<h3><span class="num">01</span>Bannière de module</h3>
+<p class="usage">Ouvre la page de cours. Le tableau pleine largeur remplace le flexbox, filtré par la plateforme.</p>
+<div class="apercu"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 16px 0;">
+<tr><td style="background-color:#1D4E89;padding:18px 20px;border-radius:8px;">
+<span style="display:inline-block;background-color:#245FAF;color:#FFFFFF;font-weight:bold;font-size:13px;line-height:24px;padding:0 10px;border-radius:4px;">M02</span>
+<span style="display:block;color:#FFFFFF;font-size:22px;font-weight:bold;padding-top:8px;">Réaliser des préparations culinaires de base</span>
+<span style="display:block;color:#E8EFF7;font-size:14px;padding-top:4px;">Module 02 &#8226; 45 heures &#8226; Première année</span>
+</td></tr></table></div>
+<details><summary>Voir le code HTML à coller</summary>
+<pre><code>&lt;table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;margin:0 0 16px 0;&quot;&gt;
+&lt;tr&gt;&lt;td style=&quot;background-color:#1D4E89;padding:18px 20px;border-radius:8px;&quot;&gt;
+&lt;span style=&quot;display:inline-block;background-color:#245FAF;color:#FFFFFF;font-weight:bold;font-size:13px;line-height:24px;padding:0 10px;border-radius:4px;&quot;&gt;M02&lt;/span&gt;
+&lt;span style=&quot;display:block;color:#FFFFFF;font-size:22px;font-weight:bold;padding-top:8px;&quot;&gt;Réaliser des préparations culinaires de base&lt;/span&gt;
+&lt;span style=&quot;display:block;color:#E8EFF7;font-size:14px;padding-top:4px;&quot;&gt;Module 02 &amp;#8226; 45 heures &amp;#8226; Première année&lt;/span&gt;
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code></pre></details>
+</section>
+<section class="composant">
+<h3><span class="num">02</span>Bannière de leçon</h3>
+<p class="usage">Sépare les leçons à l'intérieur d'une section, dans un bleu secondaire distinct du bandeau de module.</p>
+<div class="apercu"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 12px 0;">
+<tr><td style="background-color:#2E6DB4;padding:12px 16px;border-radius:6px;">
+<span style="color:#FFFFFF;font-size:17px;font-weight:bold;">Leçon 3 &#8211; Les cuissons simples</span>
+</td></tr></table></div>
+<details><summary>Voir le code HTML à coller</summary>
+<pre><code>&lt;table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;margin:0 0 12px 0;&quot;&gt;
+&lt;tr&gt;&lt;td style=&quot;background-color:#2E6DB4;padding:12px 16px;border-radius:6px;&quot;&gt;
+&lt;span style=&quot;color:#FFFFFF;font-size:17px;font-weight:bold;&quot;&gt;Leçon 3 &amp;#8211; Les cuissons simples&lt;/span&gt;
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code></pre></details>
+</section>
+<section class="composant">
+<h3><span class="num">03</span>Badge de code d'activité</h3>
+<p class="usage">Identifie une activité par son code référentiel. Centrage par line-height, sans flexbox.</p>
+<div class="apercu"><span style="display:inline-block;background-color:#245FAF;color:#FFFFFF;font-weight:bold;font-size:12px;line-height:22px;padding:0 9px;border-radius:4px;">OS&#160;2.1</span></div>
+<details><summary>Voir le code HTML à coller</summary>
+<pre><code>&lt;span style=&quot;display:inline-block;background-color:#245FAF;color:#FFFFFF;font-weight:bold;font-size:12px;line-height:22px;padding:0 9px;border-radius:4px;&quot;&gt;OS&amp;#160;2.1&lt;/span&gt;</code></pre></details>
+</section>
+<section class="composant">
+<h3><span class="num">04</span>Encadré objectifs pédagogiques</h3>
+<p class="usage">Annonce ce que l'apprenant saura faire. Fond clair et bordure de la même famille chromatique.</p>
+<div class="apercu"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 14px 0;">
+<tr><td style="background-color:#E8EFF7;border:1px solid #C7D8EC;border-radius:6px;padding:14px 16px;">
+<span style="display:block;color:#142F5C;font-weight:bold;font-size:15px;padding-bottom:6px;">&#127919; À la fin de cette leçon, vous serez capable de :</span>
+<span style="display:block;color:#142F5C;font-size:14px;padding:2px 0 2px 14px;">&#8226; identifier les principaux modes de cuisson ;</span>
+<span style="display:block;color:#142F5C;font-size:14px;padding:2px 0 2px 14px;">&#8226; choisir le mode adapté à un produit donné ;</span>
+<span style="display:block;color:#142F5C;font-size:14px;padding:2px 0 2px 14px;">&#8226; conduire une cuisson en respectant les temps et températures.</span>
+</td></tr></table></div>
+<details><summary>Voir le code HTML à coller</summary>
+<pre><code>&lt;table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;margin:0 0 14px 0;&quot;&gt;
+&lt;tr&gt;&lt;td style=&quot;background-color:#E8EFF7;border:1px solid #C7D8EC;border-radius:6px;padding:14px 16px;&quot;&gt;
+&lt;span style=&quot;display:block;color:#142F5C;font-weight:bold;font-size:15px;padding-bottom:6px;&quot;&gt;&amp;#127919; À la fin de cette leçon, vous serez capable de :&lt;/span&gt;
+&lt;span style=&quot;display:block;color:#142F5C;font-size:14px;padding:2px 0 2px 14px;&quot;&gt;&amp;#8226; identifier les principaux modes de cuisson ;&lt;/span&gt;
+&lt;span style=&quot;display:block;color:#142F5C;font-size:14px;padding:2px 0 2px 14px;&quot;&gt;&amp;#8226; choisir le mode adapté à un produit donné ;&lt;/span&gt;
+&lt;span style=&quot;display:block;color:#142F5C;font-size:14px;padding:2px 0 2px 14px;&quot;&gt;&amp;#8226; conduire une cuisson en respectant les temps et températures.&lt;/span&gt;
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code></pre></details>
+</section>
+<section class="composant">
+<h3><span class="num">05</span>Encadré consigne de travail</h3>
+<p class="usage">Rend la tâche explicite : action attendue, durée, modalité de remise. Bordure gauche épaisse comme repère visuel.</p>
+<div class="apercu"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 14px 0;">
+<tr><td style="background-color:#FFFFFF;border:1px solid #C7D8EC;border-left:5px solid #1D4E89;border-radius:4px;padding:12px 16px;">
+<span style="display:block;color:#1D4E89;font-weight:bold;font-size:14px;padding-bottom:4px;">&#128221; Consigne</span>
+<span style="display:block;color:#142F5C;font-size:14px;">Observez la vidéo puis complétez la fiche de cuisson. Durée indicative : 20 minutes. Déposez votre fiche dans l'espace de remise avant vendredi.</span>
+</td></tr></table></div>
+<details><summary>Voir le code HTML à coller</summary>
+<pre><code>&lt;table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;margin:0 0 14px 0;&quot;&gt;
+&lt;tr&gt;&lt;td style=&quot;background-color:#FFFFFF;border:1px solid #C7D8EC;border-left:5px solid #1D4E89;border-radius:4px;padding:12px 16px;&quot;&gt;
+&lt;span style=&quot;display:block;color:#1D4E89;font-weight:bold;font-size:14px;padding-bottom:4px;&quot;&gt;&amp;#128221; Consigne&lt;/span&gt;
+&lt;span style=&quot;display:block;color:#142F5C;font-size:14px;&quot;&gt;Observez la vidéo puis complétez la fiche de cuisson. Durée indicative : 20 minutes. Déposez votre fiche dans l&#x27;espace de remise avant vendredi.&lt;/span&gt;
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code></pre></details>
+</section>
+<section class="composant">
+<h3><span class="num">06</span>Alerte hygiène et sécurité</h3>
+<p class="usage">Signal fonctionnel réservé aux consignes critiques du métier. L'ambre est volontairement absent du reste de la charte.</p>
+<div class="apercu"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 14px 0;">
+<tr><td style="background-color:#FFF8E1;border:1px solid #FFB300;border-left:5px solid #FFB300;border-radius:4px;padding:12px 16px;">
+<span style="display:block;color:#5C4300;font-weight:bold;font-size:14px;padding-bottom:4px;">&#9888;&#65039; Hygiène et sécurité</span>
+<span style="display:block;color:#5C4300;font-size:14px;">Le port de la tenue professionnelle complète est obligatoire. Vérifiez la température de l'huile avant toute immersion : risque de projection.</span>
+</td></tr></table></div>
+<details><summary>Voir le code HTML à coller</summary>
+<pre><code>&lt;table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;margin:0 0 14px 0;&quot;&gt;
+&lt;tr&gt;&lt;td style=&quot;background-color:#FFF8E1;border:1px solid #FFB300;border-left:5px solid #FFB300;border-radius:4px;padding:12px 16px;&quot;&gt;
+&lt;span style=&quot;display:block;color:#5C4300;font-weight:bold;font-size:14px;padding-bottom:4px;&quot;&gt;&amp;#9888;&amp;#65039; Hygiène et sécurité&lt;/span&gt;
+&lt;span style=&quot;display:block;color:#5C4300;font-size:14px;&quot;&gt;Le port de la tenue professionnelle complète est obligatoire. Vérifiez la température de l&#x27;huile avant toute immersion : risque de projection.&lt;/span&gt;
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code></pre></details>
+</section>
+<section class="composant">
+<h3><span class="num">07</span>Bloc définition</h3>
+<p class="usage">Définit un terme technique à sa première occurrence, exigence de clarté du langage.</p>
+<div class="apercu"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 14px 0;">
+<tr><td style="border:1px dashed #2E6DB4;border-radius:4px;padding:10px 14px;">
+<span style="color:#1D4E89;font-weight:bold;font-size:14px;">Blanchir&#160;:</span>
+<span style="color:#142F5C;font-size:14px;"> plonger un aliment quelques instants dans l'eau bouillante puis le rafraîchir, pour l'attendrir ou faciliter son épluchage.</span>
+</td></tr></table></div>
+<details><summary>Voir le code HTML à coller</summary>
+<pre><code>&lt;table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;margin:0 0 14px 0;&quot;&gt;
+&lt;tr&gt;&lt;td style=&quot;border:1px dashed #2E6DB4;border-radius:4px;padding:10px 14px;&quot;&gt;
+&lt;span style=&quot;color:#1D4E89;font-weight:bold;font-size:14px;&quot;&gt;Blanchir&amp;#160;:&lt;/span&gt;
+&lt;span style=&quot;color:#142F5C;font-size:14px;&quot;&gt; plonger un aliment quelques instants dans l&#x27;eau bouillante puis le rafraîchir, pour l&#x27;attendrir ou faciliter son épluchage.&lt;/span&gt;
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code></pre></details>
+</section>
+<section class="composant">
+<h3><span class="num">08</span>Bloc situation professionnelle</h3>
+<p class="usage">Ancre le contenu dans une situation authentique du métier, principe central de l'approche par compétences.</p>
+<div class="apercu"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 14px 0;">
+<tr><td style="background-color:#E8EFF7;border-radius:6px;padding:14px 16px;">
+<span style="display:block;color:#1D4E89;font-weight:bold;font-size:14px;padding-bottom:4px;">&#128188; Situation professionnelle</span>
+<span style="display:block;color:#142F5C;font-size:14px;font-style:italic;">Vous êtes commis dans un restaurant de 60 couverts. Le chef vous confie la cuisson des légumes du menu du jour pour le service de midi. Comment organisez-vous votre poste ?</span>
+</td></tr></table></div>
+<details><summary>Voir le code HTML à coller</summary>
+<pre><code>&lt;table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;margin:0 0 14px 0;&quot;&gt;
+&lt;tr&gt;&lt;td style=&quot;background-color:#E8EFF7;border-radius:6px;padding:14px 16px;&quot;&gt;
+&lt;span style=&quot;display:block;color:#1D4E89;font-weight:bold;font-size:14px;padding-bottom:4px;&quot;&gt;&amp;#128188; Situation professionnelle&lt;/span&gt;
+&lt;span style=&quot;display:block;color:#142F5C;font-size:14px;font-style:italic;&quot;&gt;Vous êtes commis dans un restaurant de 60 couverts. Le chef vous confie la cuisson des légumes du menu du jour pour le service de midi. Comment organisez-vous votre poste ?&lt;/span&gt;
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code></pre></details>
+</section>
+<section class="composant">
+<h3><span class="num">09</span>Tableau de contenu structuré</h3>
+<p class="usage">Présente des données techniques lisibles : en-tête contrasté, lignes zébrées sans dépendance CSS.</p>
+<div class="apercu"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 14px 0;border:1px solid #C7D8EC;">
+<tr>
+<td style="background-color:#1D4E89;color:#FFFFFF;font-weight:bold;font-size:13px;padding:8px 10px;">Mode de cuisson</td>
+<td style="background-color:#1D4E89;color:#FFFFFF;font-weight:bold;font-size:13px;padding:8px 10px;">Température</td>
+<td style="background-color:#1D4E89;color:#FFFFFF;font-weight:bold;font-size:13px;padding:8px 10px;">Exemple</td>
+</tr>
+<tr><td style="color:#142F5C;font-size:13px;padding:7px 10px;border-top:1px solid #C7D8EC;">Pocher</td><td style="color:#142F5C;font-size:13px;padding:7px 10px;border-top:1px solid #C7D8EC;">80&#8211;90&#160;&#176;C</td><td style="color:#142F5C;font-size:13px;padding:7px 10px;border-top:1px solid #C7D8EC;">&#338;ufs, poissons</td></tr>
+<tr><td style="background-color:#E8EFF7;color:#142F5C;font-size:13px;padding:7px 10px;border-top:1px solid #C7D8EC;">Sauter</td><td style="background-color:#E8EFF7;color:#142F5C;font-size:13px;padding:7px 10px;border-top:1px solid #C7D8EC;">160&#8211;180&#160;&#176;C</td><td style="background-color:#E8EFF7;color:#142F5C;font-size:13px;padding:7px 10px;border-top:1px solid #C7D8EC;">Légumes, viandes</td></tr>
+<tr><td style="color:#142F5C;font-size:13px;padding:7px 10px;border-top:1px solid #C7D8EC;">Rôtir</td><td style="color:#142F5C;font-size:13px;padding:7px 10px;border-top:1px solid #C7D8EC;">180&#8211;220&#160;&#176;C</td><td style="color:#142F5C;font-size:13px;padding:7px 10px;border-top:1px solid #C7D8EC;">Volailles, pièces entières</td></tr>
+</table></div>
+<details><summary>Voir le code HTML à coller</summary>
+<pre><code>&lt;table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;margin:0 0 14px 0;border:1px solid #C7D8EC;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;background-color:#1D4E89;color:#FFFFFF;font-weight:bold;font-size:13px;padding:8px 10px;&quot;&gt;Mode de cuisson&lt;/td&gt;
+&lt;td style=&quot;background-color:#1D4E89;color:#FFFFFF;font-weight:bold;font-size:13px;padding:8px 10px;&quot;&gt;Température&lt;/td&gt;
+&lt;td style=&quot;background-color:#1D4E89;color:#FFFFFF;font-weight:bold;font-size:13px;padding:8px 10px;&quot;&gt;Exemple&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;color:#142F5C;font-size:13px;padding:7px 10px;border-top:1px solid #C7D8EC;&quot;&gt;Pocher&lt;/td&gt;&lt;td style=&quot;color:#142F5C;font-size:13px;padding:7px 10px;border-top:1px solid #C7D8EC;&quot;&gt;80&amp;#8211;90&amp;#160;&amp;#176;C&lt;/td&gt;&lt;td style=&quot;color:#142F5C;font-size:13px;padding:7px 10px;border-top:1px solid #C7D8EC;&quot;&gt;&amp;#338;ufs, poissons&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;background-color:#E8EFF7;color:#142F5C;font-size:13px;padding:7px 10px;border-top:1px solid #C7D8EC;&quot;&gt;Sauter&lt;/td&gt;&lt;td style=&quot;background-color:#E8EFF7;color:#142F5C;font-size:13px;padding:7px 10px;border-top:1px solid #C7D8EC;&quot;&gt;160&amp;#8211;180&amp;#160;&amp;#176;C&lt;/td&gt;&lt;td style=&quot;background-color:#E8EFF7;color:#142F5C;font-size:13px;padding:7px 10px;border-top:1px solid #C7D8EC;&quot;&gt;Légumes, viandes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;color:#142F5C;font-size:13px;padding:7px 10px;border-top:1px solid #C7D8EC;&quot;&gt;Rôtir&lt;/td&gt;&lt;td style=&quot;color:#142F5C;font-size:13px;padding:7px 10px;border-top:1px solid #C7D8EC;&quot;&gt;180&amp;#8211;220&amp;#160;&amp;#176;C&lt;/td&gt;&lt;td style=&quot;color:#142F5C;font-size:13px;padding:7px 10px;border-top:1px solid #C7D8EC;&quot;&gt;Volailles, pièces entières&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre></details>
+</section>
+<section class="composant">
+<h3><span class="num">10</span>Point d'étape de fin de section</h3>
+<p class="usage">Clôt la section par une auto-vérification avant l'évaluation formative.</p>
+<div class="apercu"><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 14px 0;">
+<tr><td style="background-color:#FFFFFF;border:2px solid #1D4E89;border-radius:8px;padding:14px 16px;">
+<span style="display:block;color:#1D4E89;font-weight:bold;font-size:15px;padding-bottom:6px;">&#9989; Avant de continuer, vérifiez que vous savez :</span>
+<span style="display:block;color:#142F5C;font-size:14px;padding:2px 0 2px 14px;">&#9744; citer trois modes de cuisson et leurs températures ;</span>
+<span style="display:block;color:#142F5C;font-size:14px;padding:2px 0 2px 14px;">&#9744; expliquer la différence entre pocher et bouillir ;</span>
+<span style="display:block;color:#142F5C;font-size:14px;padding:2px 0 2px 14px;">&#9744; appliquer les règles d'hygiène du poste de cuisson.</span>
+</td></tr></table></div>
+<details><summary>Voir le code HTML à coller</summary>
+<pre><code>&lt;table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;margin:0 0 14px 0;&quot;&gt;
+&lt;tr&gt;&lt;td style=&quot;background-color:#FFFFFF;border:2px solid #1D4E89;border-radius:8px;padding:14px 16px;&quot;&gt;
+&lt;span style=&quot;display:block;color:#1D4E89;font-weight:bold;font-size:15px;padding-bottom:6px;&quot;&gt;&amp;#9989; Avant de continuer, vérifiez que vous savez :&lt;/span&gt;
+&lt;span style=&quot;display:block;color:#142F5C;font-size:14px;padding:2px 0 2px 14px;&quot;&gt;&amp;#9744; citer trois modes de cuisson et leurs températures ;&lt;/span&gt;
+&lt;span style=&quot;display:block;color:#142F5C;font-size:14px;padding:2px 0 2px 14px;&quot;&gt;&amp;#9744; expliquer la différence entre pocher et bouillir ;&lt;/span&gt;
+&lt;span style=&quot;display:block;color:#142F5C;font-size:14px;padding:2px 0 2px 14px;&quot;&gt;&amp;#9744; appliquer les règles d&#x27;hygiène du poste de cuisson.&lt;/span&gt;
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code></pre></details>
+</section>
+
+<h2>Registre des contrastes</h2>
+<p>Rapports calculés selon la formule de luminance relative des WCAG 2.1 (seuil AA&#160;: 4,50:1 pour le texte normal). Le calcul est reproductible&#160;: le script Python générant cette page recalcule chaque rapport à chaque publication.</p>
+<table class="contrastes">
+<tr><th>Couple</th><th>Texte</th><th>Fond</th><th>Rapport</th><th>Verdict</th></tr>
+<tr><td>Texte blanc / bandeau module</td><td><span class="pastille" style="background:#FFFFFF;border:1px solid #ccc;"></span>#FFFFFF</td><td><span class="pastille" style="background:#1D4E89;"></span>#1D4E89</td><td class="ratio">8.39:1</td><td class="ok">AA &#10003;</td></tr>
+<tr><td>Texte blanc / bandeau de leçon</td><td><span class="pastille" style="background:#FFFFFF;border:1px solid #ccc;"></span>#FFFFFF</td><td><span class="pastille" style="background:#2E6DB4;"></span>#2E6DB4</td><td class="ratio">5.30:1</td><td class="ok">AA &#10003;</td></tr>
+<tr><td>Texte blanc / badge de code</td><td><span class="pastille" style="background:#FFFFFF;border:1px solid #ccc;"></span>#FFFFFF</td><td><span class="pastille" style="background:#245FAF;"></span>#245FAF</td><td class="ratio">6.30:1</td><td class="ok">AA &#10003;</td></tr>
+<tr><td>Texte sombre / fond bleu clair</td><td><span class="pastille" style="background:#142F5C;"></span>#142F5C</td><td><span class="pastille" style="background:#E8EFF7;"></span>#E8EFF7</td><td class="ratio">11.39:1</td><td class="ok">AA &#10003;</td></tr>
+<tr><td>Texte sombre / fond page</td><td><span class="pastille" style="background:#142F5C;"></span>#142F5C</td><td><span class="pastille" style="background:#FFFFFF;border:1px solid #ccc;"></span>#FFFFFF</td><td class="ratio">13.20:1</td><td class="ok">AA &#10003;</td></tr>
+<tr><td>Titre bleu / fond page</td><td><span class="pastille" style="background:#1D4E89;"></span>#1D4E89</td><td><span class="pastille" style="background:#FFFFFF;border:1px solid #ccc;"></span>#FFFFFF</td><td class="ratio">8.39:1</td><td class="ok">AA &#10003;</td></tr>
+<tr><td>Texte alerte / fond ambre clair</td><td><span class="pastille" style="background:#5C4300;"></span>#5C4300</td><td><span class="pastille" style="background:#FFF8E1;"></span>#FFF8E1</td><td class="ratio">8.75:1</td><td class="ok">AA &#10003;</td></tr>
+</table>
+
+<h2>Démarche</h2>
+<p>Trois contrôles qualité systématiques&#160;: <strong>contraste</strong> (calcul WCAG sur chaque couple, aucun couple sous 5:1 dans cette version)&#160;; <strong>débordement</strong> (rendu de la page à 360 et 880 pixels de large, l'image produite ne doit pas dépasser la largeur demandée)&#160;; <strong>filtrage</strong> (chaque composant testé après passage dans l'éditeur de la plateforme, structures en tableaux validées). Cette page est elle-même générée par script, ce qui rend la charte reproductible et versionnable.</p>
+</div></main>
+<footer><div class="cadre">
+Oumar SALL &#8226; Technopédagogue, ingénieur pédagogique &#8226; Doctorant en Sciences de l'éducation &#8226; Dakar, Sénégal<br>
+Composants librement réutilisables pour des usages pédagogiques, avec mention de la source.
+</div></footer>
+</body>
+</html>

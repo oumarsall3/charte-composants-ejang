@@ -1,0 +1,58 @@
+[
+  {
+    "couple": "Texte blanc / bandeau module",
+    "fg": "#FFFFFF",
+    "bg": "#1D4E89",
+    "ratio": 8.39,
+    "AA_texte_normal": true,
+    "AA_grand_texte": true
+  },
+  {
+    "couple": "Texte blanc / bandeau de leçon",
+    "fg": "#FFFFFF",
+    "bg": "#2E6DB4",
+    "ratio": 5.3,
+    "AA_texte_normal": true,
+    "AA_grand_texte": true
+  },
+  {
+    "couple": "Texte blanc / badge de code",
+    "fg": "#FFFFFF",
+    "bg": "#245FAF",
+    "ratio": 6.3,
+    "AA_texte_normal": true,
+    "AA_grand_texte": true
+  },
+  {
+    "couple": "Texte sombre / fond bleu clair",
+    "fg": "#142F5C",
+    "bg": "#E8EFF7",
+    "ratio": 11.39,
+    "AA_texte_normal": true,
+    "AA_grand_texte": true
+  },
+  {
+    "couple": "Texte sombre / fond page",
+    "fg": "#142F5C",
+    "bg": "#FFFFFF",
+    "ratio": 13.2,
+    "AA_texte_normal": true,
+    "AA_grand_texte": true
+  },
+  {
+    "couple": "Titre bleu / fond page",
+    "fg": "#1D4E89",
+    "bg": "#FFFFFF",
+    "ratio": 8.39,
+    "AA_texte_normal": true,
+    "AA_grand_texte": true
+  },
+  {
+    "couple": "Texte alerte / fond ambre clair",
+    "fg": "#5C4300",
+    "bg": "#FFF8E1",
+    "ratio": 8.75,
+    "AA_texte_normal": true,
+    "AA_grand_texte": true
+  }
+]
